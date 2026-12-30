@@ -12,13 +12,13 @@ import {
   Link,
   Links,
   Meta,
-  NavLink,
   Outlet,
   Scripts,
   ScrollRestoration,
 } from "react-router";
 import type { Route } from "./+types/root";
 import styles from "./root.module.css";
+import { SiteHeader } from "./shared/ui/SiteHeader";
 import { makeStore } from "./store";
 
 export const links: Route.LinksFunction = () => [
@@ -36,17 +36,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <div className={styles.page}>
-          <header className={styles.bar}>
-            <Link to="/" className={styles.brand}>
-              Atish Labs
-            </Link>
-            <nav aria-label="Main" className={styles.nav}>
-              <NavLink to="/" end>
-                Home
-              </NavLink>
-              <NavLink to="/about">About</NavLink>
-            </nav>
-          </header>
+          <SiteHeader />
           <main className={styles.main}>{children}</main>
         </div>
         <ScrollRestoration />

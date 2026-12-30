@@ -1,20 +1,4 @@
 @layer components {
-  .intro {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    max-width: 680px;
-  }
-
-  .title {
-    font-size: clamp(2rem, 1.2rem + 3.5vw, 3.5rem);
-  }
-
-  .lead {
-    color: var(--color-muted);
-    font-size: 1.125rem;
-  }
-
   .facts {
     display: grid;
     gap: var(--space-4);
@@ -31,12 +15,6 @@
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
-  }
-
-  .section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
   }
 
   .skills {

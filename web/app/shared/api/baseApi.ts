@@ -6,5 +6,6 @@ const origin = typeof window === "undefined" ? "" : window.location.origin;
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({ baseUrl: `${origin}/api` }),
+  tagTypes: ["Post"],
   endpoints: () => ({}),
 });

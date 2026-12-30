@@ -1,0 +1,36 @@
+/* Shared by route files */
+@layer components {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .title {
+    max-width: 20ch;
+    font-size: clamp(2rem, 1.2rem + 3.5vw, 3.5rem);
+    overflow-wrap: break-word;
+  }
+
+  .lead {
+    max-width: 60ch;
+    color: var(--color-muted);
+    font-size: 1.125rem;
+  }
+
+  .muted {
+    color: var(--color-muted);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .between {
+    composes: row;
+    justify-content: space-between;
+  }
+}

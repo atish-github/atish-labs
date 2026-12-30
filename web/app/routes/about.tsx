@@ -2,6 +2,7 @@ import { profile } from "../shared/profile";
 import { Card } from "../shared/ui/Card";
 import { Tag } from "../shared/ui/Tag";
 import type { Route } from "./+types/about";
+import page from "../styles/page.module.css";
 import styles from "./about.module.css";
 
 export const meta: Route.MetaFunction = () => [
@@ -15,9 +16,9 @@ export const meta: Route.MetaFunction = () => [
 export default function About() {
   return (
     <>
-      <section className={styles.intro}>
-        <h1 className={styles.title}>About me</h1>
-        <p className={styles.lead}>
+      <section className={page.stack}>
+        <h1 className={page.title}>About me</h1>
+        <p className={page.lead}>
           I am {profile.name}, a technical lead working mainly with Java, Spring Boot and React. I
           care most about performance, stability and clear ownership of the systems I build.
         </p>
@@ -36,7 +37,7 @@ export default function About() {
         </Card>
       </div>
 
-      <section className={styles.section}>
+      <section className={page.stack}>
         <h2>Skills</h2>
         <dl className={styles.skills}>
           {profile.skills.map(({ area, items }) => (
@@ -52,7 +53,7 @@ export default function About() {
         </dl>
       </section>
 
-      <section className={styles.section}>
+      <section className={page.stack}>
         <h2>Education</h2>
         <p>
           <strong>{profile.education.degree}</strong>
@@ -61,7 +62,7 @@ export default function About() {
         </p>
       </section>
 
-      <section className={styles.section}>
+      <section className={page.stack}>
         <h2>Outside work</h2>
         <p>{profile.interests.join(", ")}</p>
       </section>

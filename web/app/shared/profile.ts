@@ -14,6 +14,14 @@ export const profile = {
     { area: "Databases", items: ["PostgreSQL", "MySQL"] },
     { area: "Tools", items: ["Git", "Maven", "Docker", "Claude Code", "Cursor"] },
   ],
+  projects: [
+    {
+      name: "Atish Labs",
+      summary: "This site: a blog with its own admin dashboard, login and feedback inbox.",
+      stack: ["React", "Spring Boot", "PostgreSQL", "Docker"],
+      url: "https://github.com/atish-github/atish-labs",
+    },
+  ],
   education: {
     degree: "Bachelor of Engineering, Computer Science and Engineering",
     school: "Sant Longowal Institute of Engineering and Technology",
