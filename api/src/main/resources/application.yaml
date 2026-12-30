@@ -14,6 +14,24 @@ spring:
     hibernate:
       ddl-auto: validate # Flyway owns the schema
 
+server:
+  # Caddy is the only way in, and Tomcat accepts X-Forwarded-* only from
+  # private addresses. Without this, all visitors would share one rate limit.
+  forward-headers-strategy: native
+
+app:
+  auth:
+    jwt-secret: ${JWT_SECRET:}
+    access-token-ttl: 15m
+    refresh-token-ttl: 14d
+    # Creates the first admin when there are no users yet
+    admin-username: ${ADMIN_USERNAME:}
+    admin-password: ${ADMIN_PASSWORD:}
+
+logging:
+  pattern:
+    correlation: "[%X{correlationId:-}] "
+
 management:
   endpoints:
     web:

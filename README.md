@@ -13,7 +13,7 @@ Portfolio site and blog: a prerendered React app and a Spring Boot modular monol
 
 You need Docker, JDK 25 or newer, and Node 22.22 or newer.
 
-First time only: copy `deploy/.env.example` to `deploy/.env` and set a password.
+First time only: copy `deploy/.env.example` to `deploy/.env` and fill in the passwords and `JWT_SECRET`.
 
 ```bash
 docker compose -f deploy/compose.yaml up -d db   # database on port 5433

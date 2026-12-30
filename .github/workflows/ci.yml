@@ -51,5 +51,5 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: docker compose --env-file deploy/.env.example -f deploy/compose.yaml config --quiet
+      - run: JWT_SECRET=example docker compose --env-file deploy/.env.example -f deploy/compose.yaml config --quiet
       - run: docker run --rm -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile
