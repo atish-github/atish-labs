@@ -1,7 +1,15 @@
 /* One declaration per token; light-dark() picks the theme. */
 @layer tokens {
   :root {
-    color-scheme: light dark; /* follow the system */
+    color-scheme: light dark; /* follow the system, unless a theme is chosen */
+
+    &[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    &[data-theme="dark"] {
+      color-scheme: dark;
+    }
 
     --color-bg: light-dark(#f7f7f5, #262624);
     --color-surface: light-dark(#ffffff, #30302e);

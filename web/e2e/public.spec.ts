@@ -37,3 +37,26 @@ test("the admin area sends visitors to the login page", async ({ page }) => {
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/login$/);
 });
+
+test("the theme button switches the theme and remembers it", async ({ page, colorScheme }) => {
+  const errors: string[] = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const light = "rgb(247, 247, 245)";
+  const dark = "rgb(38, 38, 36)";
+  const [system, other, otherName, systemName] =
+    colorScheme === "dark" ? [dark, light, "light", "dark"] : [light, dark, "dark", "light"];
+
+  await page.goto("/");
+  expect(await background()).toBe(system);
+  await page.getByRole("button", { name: `Switch to ${otherName} theme` }).click();
+  expect(await background()).toBe(other);
+  await expectSoundPage(page);
+
+  await page.goto("/about");
+  expect(await background()).toBe(other);
+  await page.getByRole("button", { name: `Switch to ${systemName} theme` }).click();
+  expect(await background()).toBe(system);
+  expect(await page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
+  expect(errors).toEqual([]);
+});

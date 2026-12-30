@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
+import { ThemeButton } from "./ThemeButton";
 import styles from "./SiteHeader.module.css";
 
 const links = [
@@ -22,6 +23,7 @@ export function SiteHeader() {
       <Link to="/" className={styles.brand} onClick={close}>
         Atish Labs
       </Link>
+      <ThemeButton />
       <button
         type="button"
         className={styles.menuButton}
