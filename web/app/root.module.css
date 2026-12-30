@@ -3,6 +3,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
+    min-height: 100dvh;
     max-width: var(--size-content);
     margin-inline: auto;
     padding: var(--space-4);
@@ -12,6 +13,22 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--size-touch);
+      color: inherit;
+    }
   }
 
   @media (width >= 600px) {

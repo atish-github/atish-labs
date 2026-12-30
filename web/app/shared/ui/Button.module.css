@@ -20,6 +20,11 @@
       color: var(--color-text);
     }
 
+    &[data-variant="danger"] {
+      background: var(--color-danger);
+      color: var(--color-on-danger);
+    }
+
     &:disabled {
       cursor: progress;
       opacity: 0.6;

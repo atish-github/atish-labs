@@ -8,9 +8,11 @@ import styles from "./PostList.module.css";
 interface Props {
   page?: number;
   size?: number;
+  /** One level below the heading above the list */
+  titleAs?: "h2" | "h3";
 }
 
-export function PostList({ page = 0, size = 9 }: Props) {
+export function PostList({ page = 0, size = 9, titleAs: Title = "h3" }: Props) {
   const { data, isError, isLoading, refetch } = useGetPostsQuery({ page, size });
 
   if (isLoading) return <p role="status">Loading posts…</p>;
@@ -34,9 +36,9 @@ export function PostList({ page = 0, size = 9 }: Props) {
             <p className={styles.meta}>
               {post.topic} · {formatDate(post.publishedAt)}
             </p>
-            <h3>
+            <Title className={styles.title}>
               <Link to={`/blog/${post.slug}`}>{post.title}</Link>
-            </h3>
+            </Title>
             <p>{post.summary}</p>
           </Card>
         </li>

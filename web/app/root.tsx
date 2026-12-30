@@ -38,6 +38,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className={styles.page}>
           <SiteHeader />
           <main className={styles.main}>{children}</main>
+          <footer className={styles.footer}>
+            <span>Atish Sharma</span>
+            <Link to="/admin">Admin</Link>
+          </footer>
         </div>
         <ScrollRestoration />
         <Scripts />

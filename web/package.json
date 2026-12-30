@@ -9,22 +9,31 @@
     "dev": "react-router dev",
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "e2e:up": "docker compose -p atish-labs-e2e --env-file ../deploy/e2e.env -f ../deploy/compose.yaml up -d --build --wait",
+    "e2e:down": "docker compose -p atish-labs-e2e --env-file ../deploy/e2e.env -f ../deploy/compose.yaml down --volumes"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@hookform/resolvers": "^7.1.0",
     "@react-router/node": "^8.5.5",
     "@reduxjs/toolkit": "^2.17.0",
     "isbot": "^5.2.11",
+    "radix-ui": "^1.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
     "react-markdown": "^10.1.0",
     "react-redux": "^9.3.3",
     "react-router": "^8.5.5",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@react-router/dev": "^8.5.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",

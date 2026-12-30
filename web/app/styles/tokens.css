@@ -14,6 +14,8 @@
     --color-soft: light-dark(#e3effc, #23384f);
     --color-line: light-dark(#d6d7d8, #46463f);
     --color-contour: light-dark(#686a6c, #a4a6a9);
+    --color-danger: light-dark(#b3261e, #ffb4ab);
+    --color-on-danger: light-dark(#ffffff, #3b0905);
     --color-focus: var(--color-accent);
 
     --font-body: "Inter Variable", system-ui, sans-serif;

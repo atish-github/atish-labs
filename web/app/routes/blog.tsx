@@ -18,7 +18,7 @@ export default function Blog() {
   return (
     <>
       <h1 className={styles.title}>Blog</h1>
-      <PostList page={page} />
+      <PostList page={page} titleAs="h2" />
       <Pager page={page} totalPages={data?.totalPages ?? 0} />
     </>
   );

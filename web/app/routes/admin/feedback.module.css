@@ -1,0 +1,51 @@
+@layer components {
+  .list {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .message {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+
+    &[data-unread] {
+      border-color: var(--color-accent);
+    }
+
+    & summary {
+      display: grid;
+      gap: var(--space-1);
+      min-height: var(--size-touch);
+      cursor: pointer;
+    }
+  }
+
+  .preview {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    [data-unread] & {
+      font-weight: 600;
+    }
+  }
+
+  .badge {
+    margin-inline-end: var(--space-2);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 0.875rem;
+  }
+
+  .text {
+    margin-block: var(--space-3);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+}

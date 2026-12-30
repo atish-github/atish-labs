@@ -10,6 +10,10 @@
     }
   }
 
+  .title {
+    font-size: 1.25rem;
+  }
+
   .meta {
     font-size: 0.875rem;
   }
