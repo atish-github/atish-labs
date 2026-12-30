@@ -1,6 +1,14 @@
 {$SITE_ADDRESS::80} {
 	encode zstd gzip
 
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+		-Server
+	}
+
 	handle /api/* {
 		reverse_proxy api:8080
 	}

@@ -1,0 +1,8 @@
+# Added on the server: run the images built by CI instead of building here.
+services:
+  api:
+    build: !reset null
+    image: ghcr.io/atish-github/atish-labs-api:${TAG:-latest}
+  web:
+    build: !reset null
+    image: ghcr.io/atish-github/atish-labs-web:${TAG:-latest}

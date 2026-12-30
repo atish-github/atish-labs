@@ -31,9 +31,27 @@ docker compose -f deploy/compose.yaml up -d --build --wait
 
 Then open <http://localhost:8000>.
 
+The admin dashboard is at `/admin`. Log in with `ADMIN_USERNAME` and `ADMIN_PASSWORD` from `deploy/.env`.
+Use Chrome or Firefox locally: Safari refuses secure cookies on plain HTTP.
+
 ## Test
 
 ```bash
 (cd api && ./mvnw verify)                        # needs Docker for Testcontainers
 (cd web && npm run typecheck && npm test)
 ```
+
+End-to-end tests use their own stack and database:
+
+```bash
+cd web
+npx playwright install chromium-headless-shell   # first time only
+npm run e2e:up && npm run e2e && npm run e2e:down
+```
+
+Repeated runs can hit the login limit of 5 a minute; wait a minute, or start with a fresh stack.
+
+## Deploy
+
+Merging into `main` tests, builds and deploys, once the server is set up: see
+[docs/server-setup.md](docs/server-setup.md).

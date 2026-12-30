@@ -71,6 +71,7 @@
 
       & tr {
         display: table-row;
+        background: none; /* the table paints it, inside its rounded corners */
       }
 
       & th,
