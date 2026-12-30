@@ -15,8 +15,7 @@
     "e2e:down": "docker compose -p atish-labs-e2e --env-file ../deploy/e2e.env -f ../deploy/compose.yaml down --volumes"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^6.0.1",
-    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@hookform/resolvers": "^7.1.0",
     "@react-router/node": "^8.5.5",
     "@reduxjs/toolkit": "^2.17.0",

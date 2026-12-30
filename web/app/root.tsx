@@ -2,8 +2,7 @@ import "./styles/layers.css";
 import "./styles/reset.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
 
 import { useState, type ReactNode } from "react";
 import { Provider } from "react-redux";
