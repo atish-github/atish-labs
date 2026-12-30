@@ -1,0 +1,12 @@
+@layer components {
+  .tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--color-soft);
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}

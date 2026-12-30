@@ -1,0 +1,73 @@
+@layer components {
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 680px;
+  }
+
+  .title {
+    font-size: clamp(2rem, 1.2rem + 3.5vw, 3.5rem);
+  }
+
+  .lead {
+    color: var(--color-muted);
+    font-size: 1.125rem;
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .label {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .fact {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .skills {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .skill {
+    display: grid;
+    gap: var(--space-2);
+
+    & dt {
+      color: var(--color-muted);
+      font-weight: 600;
+    }
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  @media (width >= 600px) {
+    .facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skill {
+      grid-template-columns: 8rem 1fr;
+      align-items: baseline;
+    }
+  }
+}

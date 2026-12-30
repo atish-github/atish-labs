@@ -1,0 +1,19 @@
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	handle {
+		root * /srv
+
+		# File names here contain a content hash, so they never change
+		@hashed path /assets/*
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+		# Prerendered page if there is one, else the browser-rendered app
+		try_files {path} {path}/index.html /__spa-fallback.html
+		file_server
+	}
+}

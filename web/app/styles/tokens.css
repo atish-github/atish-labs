@@ -1,0 +1,36 @@
+/* One declaration per token; light-dark() picks the theme. */
+@layer tokens {
+  :root {
+    color-scheme: light dark; /* follow the system */
+
+    --color-bg: light-dark(#f7f7f5, #262624);
+    --color-surface: light-dark(#ffffff, #30302e);
+    --color-nardo: light-dark(#686a6c, #55575a);
+    --color-on-nardo: light-dark(#ffffff, #faf9f5);
+    --color-text: light-dark(#1f2022, #faf9f5);
+    --color-muted: light-dark(#55575a, #bdbab1);
+    --color-accent: light-dark(#1f6fd0, #6cadfb);
+    --color-on-accent: light-dark(#ffffff, #10233a);
+    --color-soft: light-dark(#e3effc, #23384f);
+    --color-line: light-dark(#d6d7d8, #46463f);
+    --color-contour: light-dark(#686a6c, #a4a6a9);
+    --color-focus: var(--color-accent);
+
+    --font-body: "Inter Variable", system-ui, sans-serif;
+    --font-heading: "Space Grotesk Variable", system-ui, sans-serif;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: clamp(2rem, 1.5rem + 2vw, 3rem);
+
+    --radius-card: 18px;
+    --radius-button: 12px;
+    --radius-pill: 999px;
+
+    --size-touch: 44px;
+    --size-content: 1120px;
+  }
+}
