@@ -1,0 +1,15 @@
+@layer components {
+  /* Its own line on phones, between the name and the links when there is room */
+  .count {
+    order: 1;
+    flex-basis: 100%;
+    font-size: 0.8125rem;
+  }
+
+  @media (width >= 700px) {
+    .count {
+      order: 0;
+      flex-basis: auto;
+    }
+  }
+}

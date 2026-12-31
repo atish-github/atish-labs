@@ -16,6 +16,7 @@ import {
   ScrollRestoration,
 } from "react-router";
 import type { Route } from "./+types/root";
+import { VisitorCount } from "./features/visitors/VisitorCount";
 import styles from "./root.module.css";
 import { profile } from "./shared/profile";
 import { themeScript } from "./shared/theme";
@@ -43,6 +44,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <main className={styles.main}>{children}</main>
           <footer className={styles.footer}>
             <span>{profile.name}</span>
+            <VisitorCount />
             <nav aria-label="Footer" className={styles.footerLinks}>
               <a href={profile.linkedIn} rel="me">
                 LinkedIn

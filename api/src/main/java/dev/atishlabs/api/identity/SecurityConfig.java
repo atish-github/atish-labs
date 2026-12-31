@@ -59,7 +59,7 @@ class SecurityConfig {
 				.permitAll()
 				.requestMatchers("/api/auth/**")
 				.permitAll()
-				.requestMatchers(HttpMethod.POST, "/api/feedback")
+				.requestMatchers(HttpMethod.POST, "/api/feedback", "/api/visits")
 				.permitAll()
 				.requestMatchers("/api/admin/**")
 				.hasRole("ADMIN")

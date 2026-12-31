@@ -1,1 +1,1 @@
-[]
+[{"name":"dev.atishlabs.api.identity.FilterOrderTests","methods":[{"name":"ownFiltersAreNotBeans","signature":"ownFiltersAreNotBeans()","comment":"A Filter bean is registered with the server too, and would run a second time."}]}]

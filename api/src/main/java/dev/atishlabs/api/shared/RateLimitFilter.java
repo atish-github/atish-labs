@@ -82,7 +82,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
 	}
 
 	/** One IPv6 customer usually controls a whole /64, so that is what gets counted. */
-	static String client(String address) {
+	public static String client(String address) {
 		if (address.indexOf(':') < 0) {
 			return address;
 		}

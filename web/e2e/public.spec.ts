@@ -35,6 +35,15 @@ test("a new site already has its first post", async ({ page }) => {
   await expectSoundPage(page);
 });
 
+test("the footer counts a visitor once", async ({ page }) => {
+  const count = page.getByText(/^Visitors: \d+ total, \d+ today$/);
+  await page.goto("/");
+  const first = await count.textContent();
+  await page.reload();
+  await expect(count).toHaveText(first!);
+  await expectSoundPage(page);
+});
+
 test("an unknown post says so", async ({ page }) => {
   await page.goto("/blog/no-such-post");
   await expect(page.getByRole("heading", { level: 1, name: "Post not found" })).toBeVisible();
