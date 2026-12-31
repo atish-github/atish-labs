@@ -5,6 +5,7 @@ export default [
   route("about", "routes/about.tsx"),
   route("blog", "routes/blog.tsx"),
   route("blog/:slug", "routes/post.tsx"),
+  route("labs", "routes/labs.tsx"),
   route("contact", "routes/contact.tsx"),
   route("admin/login", "routes/admin/login.tsx"),
   route("admin", "routes/admin/layout.tsx", [

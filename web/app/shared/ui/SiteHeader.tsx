@@ -6,6 +6,7 @@ import styles from "./SiteHeader.module.css";
 const links = [
   { to: "/", label: "Home" },
   { to: "/blog", label: "Blog" },
+  { to: "/labs", label: "Labs" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];

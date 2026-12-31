@@ -5,6 +5,7 @@ for (const [path, heading] of [
   ["/", /I build web applications/],
   ["/about", "About me"],
   ["/blog", "Blog"],
+  ["/labs", "Labs"],
   ["/contact", "Contact"],
   ["/admin/login", "Log in"],
 ] as const) {
@@ -22,7 +23,7 @@ for (const [path, heading] of [
 test("the navigation works", async ({ page, viewport }) => {
   await page.goto("/");
   const menu = page.getByRole("button", { name: "Menu" });
-  if (viewport!.width < 600) await menu.click();
+  if (viewport!.width < 700) await menu.click();
   else await expect(menu).toBeHidden();
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "About me" })).toBeVisible();

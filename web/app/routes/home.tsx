@@ -1,14 +1,14 @@
 import { PostList } from "../features/blog/PostList";
 import { profile } from "../shared/profile";
 import { ButtonLink } from "../shared/ui/Button";
-import { Card } from "../shared/ui/Card";
+import { ProjectList } from "../shared/ui/ProjectList";
 import { Tag } from "../shared/ui/Tag";
 import type { Route } from "./+types/home";
 import page from "../styles/page.module.css";
 import styles from "./home.module.css";
 
 const tagline =
-  "Notes on design decisions, things I am learning, and small apps I ship along the way.";
+  "A home for the projects I build and deploy, with notes on the design decisions behind them and what I learn along the way.";
 
 export const meta: Route.MetaFunction = () => [
   { title: "Atish Labs" },
@@ -41,21 +41,7 @@ export default function Home() {
 
       <section className={page.stack}>
         <h2>Projects</h2>
-        <div className={styles.projects}>
-          {profile.projects.map((project) => (
-            <Card key={project.name} interactive>
-              <h3>
-                <a href={project.url}>{project.name}</a>
-              </h3>
-              <p>{project.summary}</p>
-              <div className={page.row}>
-                {project.stack.map((item) => (
-                  <Tag key={item}>{item}</Tag>
-                ))}
-              </div>
-            </Card>
-          ))}
-        </div>
+        <ProjectList />
       </section>
     </>
   );

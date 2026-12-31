@@ -1,4 +1,4 @@
-/** Public profile facts, used by the home and about pages. */
+/** Public profile facts, used by the home, labs and about pages. */
 export const profile = {
   name: "Atish Sharma",
   title: "Associate Tech Lead",

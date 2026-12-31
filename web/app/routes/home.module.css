@@ -14,15 +14,4 @@
       font-style: normal;
     }
   }
-
-  .projects {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  @media (width >= 600px) {
-    .projects {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
 }
