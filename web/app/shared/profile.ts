@@ -4,7 +4,7 @@ export const profile = {
   title: "Associate Tech Lead",
   company: "Watermark Insights",
   experience: "13+ years",
-  linkedIn: "https://www.linkedin.com/in/atishsharma11",
+  linkedIn: "https://www.linkedin.com/in/atishsharmadeveloper/",
   skills: [
     { area: "Languages", items: ["Java", "SQL", "TypeScript", "JavaScript", "PL/SQL"] },
     {
