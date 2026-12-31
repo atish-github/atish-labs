@@ -31,6 +31,11 @@
     }
   }
 
+  .footerLinks {
+    display: flex;
+    gap: var(--space-5);
+  }
+
   @media (width >= 600px) {
     .page {
       padding: var(--space-5);

@@ -1,4 +1,5 @@
 import { profile } from "../shared/profile";
+import { ButtonLink } from "../shared/ui/Button";
 import { Card } from "../shared/ui/Card";
 import { Tag } from "../shared/ui/Tag";
 import type { Route } from "./+types/about";
@@ -22,6 +23,9 @@ export default function About() {
           I am {profile.name}, a technical lead working mainly with Java, Spring Boot and React. I
           care most about performance, stability and clear ownership of the systems I build.
         </p>
+        <ButtonLink variant="ghost" to={profile.linkedIn} rel="me">
+          LinkedIn profile
+        </ButtonLink>
       </section>
 
       <div className={styles.facts}>

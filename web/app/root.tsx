@@ -17,6 +17,7 @@ import {
 } from "react-router";
 import type { Route } from "./+types/root";
 import styles from "./root.module.css";
+import { profile } from "./shared/profile";
 import { themeScript } from "./shared/theme";
 import { SiteHeader } from "./shared/ui/SiteHeader";
 import { makeStore } from "./store";
@@ -41,8 +42,13 @@ export function Layout({ children }: { children: ReactNode }) {
           <SiteHeader />
           <main className={styles.main}>{children}</main>
           <footer className={styles.footer}>
-            <span>Atish Sharma</span>
-            <Link to="/admin">Admin</Link>
+            <span>{profile.name}</span>
+            <nav aria-label="Footer" className={styles.footerLinks}>
+              <a href={profile.linkedIn} rel="me">
+                LinkedIn
+              </a>
+              <Link to="/admin">Admin</Link>
+            </nav>
           </footer>
         </div>
         <ScrollRestoration />
