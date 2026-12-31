@@ -1,0 +1,45 @@
+@layer components {
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-height: 100dvh;
+    max-width: var(--size-content);
+    margin-inline: auto;
+    padding: var(--space-4);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--size-touch);
+      color: inherit;
+    }
+  }
+
+  .footerLinks {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  @media (width >= 600px) {
+    .page {
+      padding: var(--space-5);
+    }
+  }
+}

@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: api
+  config:
+    # Local runs share the Compose settings; in a container the file is absent
+    # and real environment variables are used instead.
+    import: "optional:file:../deploy/.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${POSTGRES_DB:atishlabs}
+    username: ${POSTGRES_USER:atishlabs}
+    password: ${POSTGRES_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema
+
+server:
+  # Caddy is the only way in, and Tomcat accepts X-Forwarded-* only from
+  # private addresses. Without this, all visitors would share one rate limit.
+  forward-headers-strategy: native
+
+app:
+  auth:
+    jwt-secret: ${JWT_SECRET:}
+    access-token-ttl: 15m
+    refresh-token-ttl: 14d
+    # Creates the first admin when there are no users yet
+    admin-username: ${ADMIN_USERNAME:}
+    admin-password: ${ADMIN_PASSWORD:}
+  visitors:
+    # Keys the hashes of visitor addresses; a new value counts everyone again
+    key: ${app.auth.jwt-secret}
+
+logging:
+  pattern:
+    correlation: "[%X{correlationId:-}] "
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

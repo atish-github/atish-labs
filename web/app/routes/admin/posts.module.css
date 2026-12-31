@@ -1,0 +1,93 @@
+@layer components {
+  .container {
+    container-type: inline-size;
+  }
+
+  /* Narrow: every row is a card, and cells carry their column name */
+  .table {
+    display: block;
+    width: 100%;
+
+    & thead {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    & tbody {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    & tr {
+      display: grid;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-card);
+      background: var(--color-surface);
+    }
+
+    & td {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      align-items: center;
+      overflow-wrap: anywhere;
+
+      &::before {
+        content: attr(data-label);
+        color: var(--color-muted);
+        font-size: 0.875rem;
+      }
+    }
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--size-touch);
+      font-weight: 600;
+    }
+  }
+
+  @container (width >= 600px) {
+    .table {
+      display: table;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-card);
+      border-spacing: 0;
+      background: var(--color-surface);
+
+      & thead {
+        position: static;
+        display: table-header-group;
+        clip-path: none;
+      }
+
+      & tbody {
+        display: table-row-group;
+      }
+
+      & tr {
+        display: table-row;
+        background: none; /* the table paints it, inside its rounded corners */
+      }
+
+      & th,
+      & td {
+        display: table-cell;
+        padding: var(--space-2) var(--space-4);
+        text-align: start;
+      }
+
+      & td {
+        border-top: 1px solid var(--color-line);
+
+        &::before {
+          content: none;
+        }
+      }
+    }
+  }
+}
