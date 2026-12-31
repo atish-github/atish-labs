@@ -34,6 +34,13 @@ Then open <http://localhost:8000>.
 The admin dashboard is at `/admin`. Log in with `ADMIN_USERNAME` and `ADMIN_PASSWORD` from `deploy/.env`.
 Use Chrome or Firefox locally: Safari refuses secure cookies on plain HTTP.
 
+### Add a post with a migration
+
+Posts are normally written in the dashboard. To ship one with the code instead, copy
+`V4__add_post_underscore_in_spring_data_jpa.sql` in `api/src/main/resources/db/migration` to the next
+version number. Never change a migration that has already run; the API would refuse to start.
+Avoid `${` in the text, because Flyway reads it as a placeholder.
+
 ## Test
 
 ```bash

@@ -28,6 +28,12 @@ test("the navigation works", async ({ page, viewport }) => {
   await expect(page.getByRole("heading", { level: 1, name: "About me" })).toBeVisible();
 });
 
+test("a new site already has its first post", async ({ page }) => {
+  await page.goto("/blog/underscore-in-spring-data-jpa-method-names");
+  await expect(page.getByRole("heading", { level: 2, name: "The three tables" })).toBeVisible();
+  await expectSoundPage(page);
+});
+
 test("an unknown post says so", async ({ page }) => {
   await page.goto("/blog/no-such-post");
   await expect(page.getByRole("heading", { level: 1, name: "Post not found" })).toBeVisible();
